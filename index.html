@@ -3,128 +3,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ele Recebeu Uma Foto de Amanhã — Parte 1</title>
-<meta name="description" content="Vídeo vertical interativo com plot twist, trilha sonora, legendas externas e gravação em alta qualidade.">
+<title>Video Parte 1</title>
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:#070812;color:#f5f5f7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-  body{background:radial-gradient(circle at 20% 0%,#29164a 0,#070812 42%),radial-gradient(circle at 90% 20%,#57102a 0,#070812 38%)}
-  header,main{max-width:1240px;margin:0 auto}
-  header{padding:26px 18px 8px;text-align:center}
-  .badge{display:inline-block;padding:7px 12px;border-radius:999px;background:linear-gradient(90deg,#ff3155,#ff8a3d);font-weight:800;letter-spacing:.08em;font-size:12px;text-transform:uppercase}
-  h1{margin:12px 0 8px;font-size:clamp(30px,5vw,56px);line-height:1.02}
-  h1 span{color:#ff4d6d}
-  .subtitle{max-width:820px;margin:0 auto;color:#c9c9d6;line-height:1.55}
-  main{display:grid;grid-template-columns:minmax(320px,430px) 1fr;gap:24px;padding:18px}
-  .stageWrap{min-width:0}
-  .phoneFrame{position:relative;width:min(430px,94vw);aspect-ratio:9/16;margin:0 auto;background:#000;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 8px rgba(255,255,255,.04)}
-  .phoneFrame.recording{outline:4px solid #ff3155}
-  canvas{width:100%;height:100%;display:block;background:#000}
-  .recBadge{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.25);padding:7px 10px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
-  .exitClean{position:absolute;top:12px;right:12px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:8px 11px;opacity:0;cursor:pointer}
-  body.clean .exitClean{opacity:.85}
-  body.clean header,body.clean aside,body.clean .controls,body.clean .hint{display:none!important}
-  body.clean main{display:block;padding:0}
-  body.clean .phoneFrame{width:min(100vw,56.25dvh);height:auto;border-radius:0;border:none;box-shadow:none}
-  .controls{margin-top:16px;background:rgba(17,19,31,.92);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px}
-  .progressMeta{display:flex;justify-content:space-between;color:#b9b9ca;font-size:13px;margin-bottom:8px}
-  .progress{height:10px;background:#232638;border-radius:999px;overflow:hidden;margin-bottom:14px}
-  .progressFill{height:100%;width:0%;background:linear-gradient(90deg,#ff3155,#ffb03d);transition:width .15s linear}
-  .btnGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  button{border:none;border-radius:14px;padding:13px 12px;font-weight:800;cursor:pointer;color:#fff;background:#262a3f;transition:.18s}
-  button:hover{transform:translateY(-1px);filter:brightness(1.15)}
-  button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-  .primary{background:linear-gradient(90deg,#ff3155,#ff8a3d)}
-  .record{background:linear-gradient(90deg,#8b1538,#ff3155)}
-  .green{background:linear-gradient(90deg,#0d7a4f,#18b57a)}
-  .purple{background:linear-gradient(90deg,#5930b8,#8a4dff)}
-  #status{color:#cfd2e6;line-height:1.45;font-size:14px;margin:13px 2px 0}
-  .hint{color:#a9abc0;font-size:13px;line-height:1.5;text-align:center;margin-top:10px}
-  aside{display:flex;flex-direction:column;gap:18px;min-width:0}
-  .panel{background:rgba(17,19,31,.92);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px}
-  .panel h2{margin:0 0 8px;font-size:22px}
-  .panel p{color:#c5c7d7;line-height:1.55}
-  .warn{background:rgba(255,49,85,.12);border:1px solid rgba(255,49,85,.35)}
-  .subsList{max-height:430px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
-  .sub{border:1px solid rgba(255,255,255,.10);background:#151829;border-radius:14px;padding:11px 12px;color:#d7d9e8;transition:.2s}
-  .sub.active{background:#3a1023;border-color:#ff3155;box-shadow:0 0 0 1px #ff3155 inset}
-  .sub b{color:#fff}
-  .sub .time{color:#ffb03d;font-size:12px;font-weight:800}
-  .sub .who{color:#ff6d8a;font-size:12px;font-weight:800;letter-spacing:.05em}
-  .sub .emotion{color:#9fa6c8;font-size:12px}
-  .voiceGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .voice{background:#151829;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px}
-  .voice h3{margin:0 0 8px}
-  .voice p{margin:0;font-size:14px}
-  .qaList{margin:0;padding-left:20px;line-height:1.65;color:#d9dbe9}
-  .qaList .ok{color:#57e6a4;font-weight:800}
-  .qaList .warnText{color:#ffc14d;font-weight:800}
-  details{border-top:1px solid rgba(255,255,255,.1);padding-top:12px;margin-top:12px}
-  summary{cursor:pointer;font-weight:800}
-  pre{white-space:pre-wrap;background:#0b0d18;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;color:#e8eaf5;line-height:1.55;overflow:auto}
-  .smallBtn{margin-top:10px}
-  @media(max-width:920px){
-    main{grid-template-columns:1fr}
-    .voiceGrid{grid-template-columns:1fr}
-    .btnGrid{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:480px){
-    .btnGrid{grid-template-columns:1fr}
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070812;color:#f5f5f7;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px;gap:16px}
+h1{font-size:24px;text-align:center}
+.phone{width:360px;aspect-ratio:9/16;background:#000;border-radius:24px;overflow:hidden;border:2px solid #333;position:relative}
+canvas{width:100%;height:100%;display:block}
+.info{width:360px;background:#151829;border-radius:16px;padding:14px;font-size:13px;line-height:1.6;color:#ccc}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:360px}
+button{border:none;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;color:#fff;font-size:14px}
+.b1{background:linear-gradient(90deg,#ff3155,#ff8a3d)}
+.b2{background:#2a2d40}
+.b3{background:linear-gradient(90deg,#0d7a4f,#18b57a)}
+.b4{background:linear-gradient(90deg,#5930b8,#8a4dff)}
+#status{width:360px;text-align:center;font-size:12px;color:#888}
 </style>
 </head>
 <body>
-<header>
-  <div class="badge">Novo vídeo • Parte 1 • Plot Twist</div>
-  <h1>Ele recebeu uma foto de <span>amanhã</span></h1>
-  <p class="subtitle">Vídeo vertical 1080×1920, sem legendas queimadas. As falas ficam no painel ao lado e podem ser baixadas para você gerar as vozes em outra plataforma. No final, a Sofia muda tudo — e a Parte 2 fica inevitável.</p>
-</header>
+<h1>📸 Ele recebeu uma foto de <span style="color:#ff4d6d">amanhã</span></h1>
+<div class="phone"><canvas id="c" width="1080" height="1920"></canvas></div>
+<div class="btns">
+<button class="b1" id="btnPlay">▶ Assistir</button>
+<button class="b2" id="btnReset">↺ Reiniciar</button>
+<button class="b3" id="btnDL">⬇ Baixar Vídeo</button>
+<button class="b4" id="btnSRT">⬇ Legendas .SRT</button>
+</div>
+<div class="info" id="info">
+<b style="color:#ff6d8a">Personagens:</b><br>
+• <b>Leo</b> — garoto, voz jovem/ansiosa<br>
+• <b>Sofia</b> — garota, voz calma/fria demais<br>
+• <b>Elias</b> — homem 60+, grave/distorcido<br><br>
+<b style="color:#ff6d8a">Plot Twist:</b> O reflexo do Leo vira o Elias. Sofia já sabia de tudo. Nova foto às 11:48 mostra ela atrás dele. <b>"Não olhe para trás. Isso é só a Parte 1."</b>
+</div>
+<div id="status">Clique em Assistir para começar</div>
 
-<main>
-  <section class="stageWrap">
-    <div class="phoneFrame" id="stageBox">
-      <canvas id="videoCanvas" width="1080" height="1920" aria-label="Vídeo vertical Parte 1"></canvas>
-      <div class="recBadge" id="recBadge" hidden>● REC 0.0s</div>
-      <button class="exitClean" id="btnExitClean" type="button">Sair do modo limpo</button>
-    </div>
+<script>
+const W=1080,H=1920,DUR=52;
+const cv=document.getElementById('c');
+const x=cv.getContext('2d');
+const st=document.getElementById('status');
+let playing=false,t=0,raf=0,last=0;
 
-    <div class="controls">
-      <div class="progressMeta">
-        <span>Progresso</span>
-        <span id="timeLabel">0.0s / 52.0s</span>
-      </div>
-      <div class="progress"><div class="progressFill" id="progressFill"></div></div>
+// ===== SUBS =====
+const SUBS=[
+{s:2.3,e:5.9,who:"LEO",text:"Não... Essa foto é de amanhã. Onze e quarenta e sete."},
+{s:6.2,e:9.3,who:"LEO",text:"E sou eu... do lado dela. Na frente da minha casa?"},
+{s:13.5,e:16.8,who:"LEO",text:"Sofia! Você também recebeu essa foto?"},
+{s:17.1,e:20.5,who:"SOFIA",text:"Recebi. Ontem. Você também recebeu ontem."},
+{s:21.0,e:23.8,who:"LEO",text:"O que você quer dizer com isso?!"},
+{s:25.8,e:30.0,who:"SOFIA",text:"Se continuar olhando para o celular, Leo... vai acontecer de novo."},
+{s:30.4,e:33.5,who:"LEO",text:"De novo? Sofia, que horas são?"},
+{s:34.0,e:35.6,who:"SOFIA",text:"Ainda não é hora de saber."},
+{s:38.8,e:42.2,who:"ELIAS",text:"Finalmente acordou, Leo. O loop está acabando."},
+{s:42.5,e:44.2,who:"SOFIA",text:"Agora... escolha."},
+{s:45.0,e:47.8,who:"LEO",text:"Sofia... você está atrás de mim?"},
+{s:48.2,e:51.0,who:"SOFIA",text:"Não olhe para trás. Isso é só a Parte 1."}
+];
 
-      <div class="btnGrid">
-        <button id="btnPlay" class="primary" type="button">▶ <span id="playLabel">Assistir com som</span></button>
-        <button id="btnRestart" type="button">↺ Reiniciar</button>
-        <button id="btnRecord" class="record" type="button">● <span id="recordLabel">Gravar e baixar vídeo 1080p</span></button>
-        <button id="btnClean" type="button">⛶ Modo gravação limpo</button>
-        <button id="btnSrt" type="button">⬇ Baixar legendas .SRT</button>
-        <button id="btnScript" type="button">⬇ Baixar roteiro das vozes</button>
-        <button id="btnWav" class="green" type="button">⬇ Baixar trilha WAV</button>
-        <button id="btnCaption" class="purple" type="button">⧉ Copiar legenda viral</button>
-      </div>
-      <p id="status">Verificação automática carregando…</p>
-    </div>
-    <p class="hint">Dica: o vídeo baixado pelo botão vermelho já sai em 1080×1920 com a trilha embutida e sem legendas de diálogo. Use as legendas externas apenas para gerar as vozes.</p>
-  </section>
+// ===== AUDIO =====
+let actx=null,oscillators=[],audioPlaying=false;
 
-  <aside>
-    <section class="panel warn">
-      <h2>⚠️ Importante antes de postar</h2>
-      <p>Não queime as legendas no vídeo. Gere as vozes com o roteiro abaixo, monte o áudio na plataforma de voz e depois una voz + vídeo. A trilha foi feita para deixar espaço para as falas e reforçar o silêncio do plot twist.</p>
-    </section>
+function initAudio(){
+  if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)();}
+  actx.resume();
+  audioPlaying=true;
+  // drone base
+  for(let i=0;i<3;i++){
+    const o=actx.createOscillator();
+    const g=actx.createGain();
+    o.type='sine';
+    o.frequency.value=55+i*12;
+    g.gain.value=0.06;
+    o.connect(g);g.connect(actx.destination);
+    o.start();
+    oscillators.push({o,g});
+  }
+}
 
-    <section class="panel">
-      <h2>Legendas externas sincronizadas</h2>
-      <p>Estas legendas <b>não aparecem no vídeo</b>. Elas servem para você copiar cada fala para a plataforma de vozes.</p>
-      <div class="subsList" id="subsList"></div>
-    </section>
+function stopAudio(){
+  audioPlaying=false;
+  if(actx)actx.suspend();
+}
 
-    <section class="panel">
-      <h2>Personagens e vozes sugeridas</h2>
-      <div class="voiceGrid">
-        <div class="voice">
-          <h3>Leo</h3>
-          <p>Garoto de 17–19 anos. Voz jovem, ansiosa, com respiração 
+function resumeAudio(){
+  if(actx)actx.resume();
+}
+
+// ===== DESENHO =====
+function bg(r,g,b){
+  const gr=x.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0,`rgb(${r},${g},${b})`);
+  gr.addColorStop(1,'#000');
+  x.fillStyle=gr;
+  x.fillRect(0,0,W,H);
+}
+
+function person(headX,headY,headR,shirtC,shirtH,shoeC){
+  // corpo
+  x.fillStyle=shirtC;
+  x.fillRect(headX-headR*1.2,headY+headR,headR*2.4,shirtH);
+  // cabeça
+  x.fillStyle='#d99e73';
+  x.beginPath();x.arc(headX,headY,headR,0,Math.PI*2);x.fill();
+  // olhos
+  const blink=(t%3.5)<0.1;
+  if(!blink){
+    x.fillStyle='#fff';
+    x.beginPath();x.arc(headX-15,headY-5,10,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(headX+15,headY-5,10,0,Math.PI*2);x.fill();
+    x.fillStyle='#222';
+    x.beginPath();x.arc(headX-13,headY-5,5,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(headX+17,headY-5,5,0,Math.PI*2);x.fill();
+  }
+  // boca
+  const mouth=(SUBS.some(s=>t>=s.s&&t<=s.e))?Math.abs(Math.sin(t*18))*20:5;
+  x.fillStyle='#552222';
+  x.beginPath();x.ellipse(headX,headY+25,18,3+mouth,0,0,Math.PI*2);x.fill();
+  // cabelo
+  x.fillStyle=shirtC==='#3a1a3a'?'#180b12':'#17100c';
+  x.beginPath();x.ellipse(headX,headY-headR*0.4,headR*0.9,headR*0.6,0,Math.PI,Math.PI*2);x.fill();
+}
+
+function drawSofia(hx,hy,s,back){
+  const r=90*s;
+  if(back){
+    x.fillStyle='#180b12';x.beginPath();x.arc(hx,hy,r*1.2,0,Math.PI*2);x.fill();
+  }else{
+    // cabelo longo
+    x.fillStyle='#150b10';
+    x.fillRect(hx-r*1.3,hy+r*0.5,r*2.6,r*4);
+    person(hx,hy,r,'#5c0a1d',r*4,'#12040a');
+    // brincos
+    x.fillStyle='#9be7ff';
+    x.beginPath();x.arc(hx-r*0.7,hy+r*0.5,6*s,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(hx+r*0.7,hy+r*0.5,6*s,0,Math.PI*2);x.fill();
+  }
+}
+
+function drawLeo(hx,hy,s,phone){
+  const r=85*s;
+  person(hx,hy,r,'#202434',r*4,'#111522');
+  if(phone){
+    x.fillStyle='#4a90d9';
+    x.fillRect(hx+r*1.5,hy+r*1.5,r*0.7,r*1.4);
+  }
+}
+
+function drawElias(hx,hy,s){
+  const r=95*s;
+  person(hx,hy,r,'#2a2d3a',r*4,'#151721');
+  // barba
+  x.fillStyle='#b0b4ae';
+  x.beginPath();x.ellipse(hx,hy+r*0.6,r*0.7,r*0.5,0,0,Math.PI);x.fill();
+  // óculos
+  x.strokeStyle='#999';x.lineWidth=4*s;
+  x.beginPath();x.arc(hx-20,hy-5,18*s,0,Math.PI*2);x.stroke();
+  x.beginPath();x.arc(hx+20,hy-5,18*s,0,Math.PI*2);x.stroke();
+  x.beginPath();x.moveTo(hx-2,hy-5);x.lineTo(hx+2,hy-5);x.stroke();
+}
+
+function rain(n){
+  x.strokeStyle='rgba(180,210,255,.3)';
+  x.lineWidth=2;
+  for(let i=0;i<n;i++){
+    const rx=(i*137+t*900)%(W+100)-50;
+    const ry=(i*211+t*700)%(H+100)-50;
+    x.beginPath();x.moveTo(rx,ry);x.lineTo(rx-8,ry+35);x.stroke();
+  }
+}
+
+function drawPhone(t){
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const g=x.createRadialGradient(W/2,H/2,50,W/2,H/2,600);
+  g.addColorStop(0,'rgba(125,211,252,.3)');
+  g.addColorStop(1,'rgba(125,211,252,0)');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  // corpo celular
+  x.fillStyle='#11151f';
+  x.fillRect(W/2-200,H/2-350,400,700);
+  x.strokeStyle='#465064';x.lineWidth=6;
+  x.strokeRect(W/2-200,H/2-350,400,700);
+  // tela
+  x.fillStyle='#1a0a1a';x.fillRect(W/2-175,H/2-325,350,650);
+  // foto dentro do celular
+  const sky=x.createLinearGradient(0,H/2-325,0,H/2+325);
+  sky.addColorStop(0,'#241033');sky.addColorStop(1,'#05040a');
+  x.fillStyle=sky;x.fillRect(W/2-175,H/2-325,350,650);
+  // casa
+  x.fillStyle='#151020';x.fillRect(W/2-80,H/2-20,160,180);
+  x.fillStyle='#0d0a18';
+  x.beginPath();x.moveTo(W/2-100,H/2-10);x.lineTo(W/2,H/2-100);x.lineTo(W/2+100,H/2-10);x.closePath();x.fill();
+  // chamas
+  for(let i=0;i<15;i++){
+    x.fillStyle='rgba(255,96,22,.7)';
+    const fx=W/2-90+i*13+Math.sin(t*8+i)*4;
+    const fh=80+Math.sin(t*12+i*1.7)*35;
+    x.beginPath();x.ellipse(fx,H/2+160,10,fh/2,0,0,Math.PI*2);x.fill();
+  }
+  // textos
+  x.fillStyle='#fff';x.textAlign='center';
+  x.font='800 28px Arial';
+  x.fillText('AMANHÃ • 11:47',W/2,H/2-260);
+  x.font='700 14px Arial';x.fillStyle='rgba(255,255,255,.7)';
+  x.fillText('FOTO RECEBIDA',W/2,H/2-238);
+  // brilho
+  x.shadowColor='rgba(125,211,252,.6)';x.shadowBlur=40;
+  x.strokeStyle='#4a90d9';x.lineWidth=4;
+  x.strokeRect(W/2-200,H/2-350,400,700);
+  x.shadowBlur=0;
+}
+
+function frame(tt){
+  t=tt;
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  x.textAlign='center';
+
+  if(tt<5.8){
+    // QUARTO
+    bg(16,23,46);
+    // janela
+    x.fillStyle='#0a0e1c';x.fillRect(600,150,300,500);
+    x.fillStyle='#dbeafe';x.beginPath();x.arc(800,280,35,0,Math.PI*2);x.fill();
+    // relógio
+    x.fillStyle='#d8d0ba';x.beginPath();x.arc(200,280,80,0,Math.PI*2);x.fill();
+    x.strokeStyle='#111';x.lineWidth=6;x.stroke();
+    // ponteiros
+    x.beginPath();x.moveTo(200,280);x.lineTo(200+Math.cos((11.78/12)*Math.PI*2-Math.PI/2)*50,280+Math.sin((11.78/12)*Math.PI*2-Math.PI/2)*50);x.stroke();
+    x.beginPath();x.moveTo(200,280);x.lineTo(200+Math.cos((47/60)*Math.PI*2-Math.PI/2)*60,280+Math.sin((47/60)*Math.PI*2-Math.PI/2)*60);x.stroke();
+    // cama
+    x.fillStyle='#26345f';x.fillRect(0,1100,500,300);
+    x.fillStyle='#20263c';x.fillRect(0,1050,450,60);
+    // porta
+    x.fillStyle='#0a0d18';x.fillRect(900,200,150,1100);
+    // Leo com celular
+    drawLeo(400,900,1.2,true);
+    // brilho do celular
+    const gl=x.createRadialGradient(400+120,900+150,10,400+120,900+150,250);
+    gl.addColorStop(0,'rgba(125,211,252,.25)');gl.addColorStop(1,'rgba(125,211,252,0)');
+    x.fillStyle=gl;x.fillRect(0,600,700,700);
+    rain(60);
+
+  } else if(tt<9.3){
+    drawPhone(tt);
+    rain(40);
+
+  } else if(tt<13.0){
+    // VOLTA AO QUARTO
+    bg(16,23,46);
+    x.fillStyle='#0a0e1c';x.fillRect(600,150,300,500);
+    x.fillStyle='#d8d0ba';x.beginPath();x.arc(200,280,80,0,Math.PI*2);x.fill();
+    x.strokeStyle='#111';x.lineWidth=6;x.stroke();
+    x.fillStyle='#26345f';x.fillRect(0,1100,500,300);
+    drawLeo(400,900,1.2,false);
+    rain(50);
+
+  } else if(tt<25.0){
+    // PONTO DE ÔNIBUS
+    bg(8,18,38);
+    // prédios
+    x.fillStyle='#050914';x.fillRect(-30,250,220,800);x.fillRect(750,300,200,750);
+    // rua
+    x.fillStyle='#0a1020';x.fillRect(0,1300,W,H);
+    // parada
+    x.strokeStyle='rgba(150,210,250,.3)';x.lineWidth=5;
+    x.strokeRect(200,450,650,750);
+    // poste
+    x.fillStyle='#0d1220';x.fillRect(95,300,20,1000);
+    x.fillStyle='#ffd98a';x.beginPath();x.arc(105,300,15,0,Math.PI*2);x.fill();
+    const lamp=x.createRadialGradient(105,300,10,105,300,400);
+    lamp.addColorStop(0,'rgba(255,205,120,.4)');lamp.addColorStop(1,'rgba(255,205,120,0)');
+    x.fillStyle=lamp;x.fillRect(-300,-200,900,900);
+    // Elias fantasma
+    x.save();x.globalAlpha=0.08;drawElias(650,900,1.0);x.restore();
+    // Sofia de costas
+    drawSofia(650,950,1.0,true);
+    const turn=(tt-16.2)/1.8;
+    if(turn>0&&turn<1){x.save();x.globalAlpha=1-turn;drawSofia(650,950,1.0,true);x.restore();}
+    if(turn>=1){drawSofia(650,950,1.0,false);}
+    // Leo correndo
+    const entry=Math.min((tt-9.8)/3.4,1);
+    const lx=-150+entry*500;
+    drawLeo(lx,950,1.0,entry<1);
+    rain(100);
+
+  } else if(tt<38.5){
+    // CASA
+    bg(18,10,36);
+    // lua
+    x.fillStyle='#ddd6ff';x.beginPath();x.arc(850,220,45,0,Math.PI*2);x.fill();
+    // casa
+    x.fillStyle='#191426';x.fillRect(150,600,750,650);
+    x.fillStyle='#0d0a18';
+    x.beginPath();x.moveTo(120,620);x.lineTo(525,380);x.lineTo(930,620);x.closePath();x.fill();
+    // chaminé
+    x.fillStyle='#241b34';x.fillRect(700,340,60,120);
+    // janelas
+    const flick=Math.sin(tt*20)>-0.7;
+    x.fillStyle=flick?'rgba(255,184,82,.8)':'#0a1220';
+    x.fillRect(220,720,90,110);x.fillRect(400,720,90,110);
+    x.fillRect(580,720,90,110);x.fillRect(760,720,90,110);
+    // porta
+    x.fillStyle='#0a0714';x.fillRect(480,900,90,350);
+    // relógio na porta
+    x.fillStyle='#d8d0ba';x.beginPath();x.arc(525,590,40,0,Math.PI*2);x.fill();
+    x.strokeStyle='#111';x.lineWidth=3;x.stroke();
+    // gramado
+    x.fillStyle='#05060d';
+    for(let i=0;i<W;i+=50){x.fillRect(i,1180,12,200);}
+    x.fillRect(0,1260,W,25);
+    // Leo
+    drawLeo(280,1050,1.0,true);
+    // Sofia
+    const reach=Math.max(0,Math.min((tt-25.5)/4,1));
+    drawSofia(700,1050,1.0,false);
+    // brilho da mão
+    if(reach>0.05){
+      const hg=x.createRadialGradient(320,920,5,320,920,100);
+      hg.addColorStop(0,'rgba(255,80,105,.5)');hg.addColorStop(1,'rgba(255,80,105,0)');
+      x.fillStyle=hg;x.fillRect(180,780,300,300);
+    }
+    rain(70);
+
+  } else if(tt<44.5){
+    // REFLEXO
+    bg(6,24,43);
+    // linha central
+    x.strokeStyle='rgba(10,18,32,.95)';x.lineWidth=30;
+    x.beginPath();x.moveTo(W/2,0);x.lineTo(W/2,H);x.stroke();
+    // Elias aparece
+    const rev=Math.max(0,Math.min((tt-38.8)/2.4,1))*(1-Math.max(0,Math.min((tt-42.6)/1.8,1))*0.7);
+    x.save();x.globalAlpha=rev*0.85;
+    drawElias(570,850,1.3);
+    x.restore();
+    // Leo
+    const ghost=rev*0.9;
+    drawLeo(480,850,1.15,true);
+    if(ghost>0.1){
+      x.save();x.globalAlpha=ghost;
+      drawElias(480,850,1.15);
+      x.restore();
+    }
+    // Sofia
+    drawSofia(800,880,1.0,false);
+    // rachaduras
+    if(tt>39.4){
+      const cr=Math.min((tt-39.4)/1.9,1);
+      x.save();x.globalAlpha=cr*0.7;x.strokeStyle='rgba(210,240,255,.8)';x.lineWidth=3;
+      for(let i=0;i<8;i++){
+        const a=i/8*Math.PI*2+0.35;let px=540,py=700;
+        x.beginPath();x.moveTo(px,py);
+        for(let j=1;j<=4;j++){
+          px+=Math.cos(a+Math.sin(j*2+i)*0.18)*75;
+          py+=Math.sin(a+Math.cos(j*2+i)*0.18)*75;
+          x.lineTo(px,py);
+        }
+        x.stroke();
+      }
+      x.restore();
+    }
+    rain(30);
+
+  } else {
+    // FINAL
+    bg(5,4,12);
+    // Sofia se aproximando
+    const app=Math.max(0,Math.min((tt-44.5)/4.3,1));
+    const sx=900-app*220, ss=0.95+app*0.25;
+    drawSofia(sx,850,ss,false);
+    // Elias fantasma
+    x.save();x.globalAlpha=0.10;drawElias(120,900,1.0);x.restore();
+    // Leo
+    drawLeo(480,900,1.2,true);
+    // escurecimento
+    if(tt>48.8){
+      const dm=Math.min((tt-48.8)/1.3,1);
+      x.fillStyle=`rgba(0,0,0,${dm*0.94})`;x.fillRect(0,0,W,H);
+    }
+    // olhos brilhantes
+    if(tt>49.5&&tt<51){
+      const ea=Math.min((tt-49.5)/0.5,1)*(1-Math.max(0,Math.min((tt-50.5)/0.6,1)));
+      x.save();x.globalAlpha=ea;x.fillStyle='#ff2438';
+      x.shadowColor='#ff2438';x.shadowBlur=25;
+      x.beginPath();x.arc(sx-35,800,7,0,Math.PI*2);x.fill();
+      x.beginPath();x.arc(sx+35,800,7,0,Math.PI*2);x.fill();
+      x.restore();
+    }
+    // brilho final (loop)
+    if(tt>51.05){
+      const p=Math.min((tt-51.05)/0.95,1);
+      x.fillStyle='#000';x.fillRect(0,0,W,H);
+      x.save();x.shadowColor='rgba(125,211,252,.9)';x.shadowBlur=80*p;
+      x.fillStyle=`rgba(125,211,252,${p})`;
+      x.fillRect(W/2-120,H/2-200,240,400);
+      x.restore();
+    }
+  }
+
+  // grain
+  for(let i=0;i<200;i++){
+    x.fillStyle=`rgba(255,255,255,${Math.random()*0.08})`;
+    x.fillRect(Math.random()*W,Math.random()*H,2,2);
+  }
+
+  // vignette
+  const vg=x.createRadialGradient(W/2,H*0.45,200,W/2,H*0.5,1000);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');
+  x.fillStyle=vg;x.fillRect(0,0,W,H);
+}
+
+// ===== PLAY =====
+function play(){
+  playing=true;
+  last=performance.now();
+  initAudio();
+  document.getElementById('btnPlay').textContent='⏸ Pausar';
+  st.textContent='Assistindo... Legendas aparecem no .SRT, não no vídeo.';
+  requestAnimationFrame(tick);
+}
+
+function pause(){
+  playing=false;
+  document.getElementById('btnPlay').textContent='▶ Continuar';
+  stopAudio();
+  st.textContent='Pausado em '+t.toFixed(1)+'s';
+}
+
+function tick(now){
+  if(!playing)return;
+  const dt=(now-last)/1000;
+  last=now;
+  t+=dt;
+  if(t>=DUR){
+    t=DUR;playing=false;
+    document.getElementById('btnPlay').textContent='↺ Assistir de novo';
+    stopAudio();
+    st.textContent='Fim da Parte 1! O que acontece com a Sofia atrás dele? Comente e peça a Parte 2!';
+    frame(DUR);
+    return;
+  }
+  frame(t);
+  raf=requestAnimationFrame(tick);
+}
+
+function reset(){
+  playing=false;t=0;
+  cancelAnimationFrame(raf);
+  stopAudio();
+  document.getElementById('btnPlay').textContent='▶ Assistir';
+  frame(0);
+  st.textContent='Reiniciado. Clique em Assistir.';
+}
+
+// ===== DOWNLOADS =====
+function pad(n){return String(n).padStart(2,'0');}
+function srtTime(s){
+  const ms=Math.floor((s%1)*1000),tot=Math.floor(s);
+  return pad(Math.floor(tot/3600))+':'+pad(Math.floor((tot%3600)/60))+':'+pad(tot%60)+','+String(ms).padStart(3,'0');
+}
+
+function downloadSRT(){
+  let out='';
+  SUBS.forEach((s,i)=>{
+    out+=(i+1)+'\n'+srtTime(s.s)+' --> '+srtTime(s.e)+'\n'+s.who+': '+s.text+'\n\n';
+  });
+  const blob=new Blob([out],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='legendas-parte1.srt';a.click();
+  st.textContent='Legendas .SRT baixadas!';
+}
+
+function downloadVideo(){
+  if(!window.MediaRecorder){alert('Seu navegador não suporta gravação automática. Use Chrome/Edge ou grave a tela manualmente.');return;}
+  t=0;playing=false;stopAudio();
+  frame(0);
+  const stream=cv.captureStream(30);
+  let chunks=[];
+  let mime='';
+  try{mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';}catch(e){}
+  const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:10000000}:undefined);
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>{
+    const blob=new Blob(chunks,{type:'video/webm'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='video-parte1-1080x1920.webm';a.click();
+    st.textContent='Vídeo baixado!';
+  };
+  rec.start(100);
+  playing=true;last=performance.now();
+  initAudio();
+  function autoTick(now){
+    if(!playing&&rec.state==='recording'){rec.stop();return;}
+    if(!playing)return;
+    const dt=(now-last)/1000;last=now;t+=dt;
+    if(t>=DUR){t=DUR;playing=false;frame(DUR);stopAudio();setTimeout(()=>{if(rec.state==='recording')rec.stop();},500);return;}
+    frame(t);
+    st.textContent='Gravando... '+t.toFixed(1)+'s / '+DUR+'s';
+    requestAnimationFrame(autoTick);
+  }
+  requestAnimationFrame(autoTick);
+  st.textContent='Gravando vídeo em alta qualidade...';
+}
+
+// ===== INICIAR =====
+frame(0);
+document.getElementById('btnPlay').addEventListener('click',()=>{playing?pause():play();});
+document.getElementById('btnReset').addEventListener('click',reset);
+document.getElementById('btnDL').addEventListener('click',downloadVideo);
+document.getElementById('btnSRT').addEventListener('click',downloadSRT);
+</script>
+</body>
+</html>
